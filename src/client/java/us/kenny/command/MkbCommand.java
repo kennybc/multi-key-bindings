@@ -10,7 +10,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 
 import us.kenny.ProfileManager;
@@ -78,7 +78,7 @@ public final class MkbCommand {
 
     private static CompletableFuture<Suggestions> suggestProfiles(
             CommandContext<FabricClientCommandSource> ctx, SuggestionsBuilder builder) {
-        return SharedSuggestionProvider.suggest(ProfileManager.listProfileNames(), builder);
+        return SuggestionContext.suggest(ProfileManager.listProfileNames(), builder);
     }
 
     private static int status(FabricClientCommandSource src) {

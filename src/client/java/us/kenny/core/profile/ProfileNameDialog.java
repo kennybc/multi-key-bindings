@@ -98,8 +98,8 @@ public final class ProfileNameDialog extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTicks) {
-        parent.extractRenderState(gfx, -1, -1, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor gfx) {
+        gfx.extractWithoutMouse(() -> parent.extractRenderState(gfx));
         gfx.fill(0, 0, this.width, this.height, 0xC0000000);
 
         int cx = this.width / 2;
@@ -111,7 +111,7 @@ public final class ProfileNameDialog extends Screen {
         Component hint = Component.translatable(taken ? "multi.profile.dialog.taken" : "multi.profile.dialog.hint");
         gfx.text(this.font, hint, cx - this.font.width(hint) / 2, cy + 5, taken ? 0xFFFF5555 : 0xFF999999);
 
-        super.extractRenderState(gfx, mouseX, mouseY, partialTicks);
+        super.extractRenderState(gfx);
     }
 
     @Override

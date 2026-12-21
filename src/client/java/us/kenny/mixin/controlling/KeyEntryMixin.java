@@ -107,8 +107,7 @@ public abstract class KeyEntryMixin extends KeyBindsList.Entry implements Contro
      * @see us.kenny.mixin.KeyBindsListEntryMixin#onExtractContent
      */
     @Inject(method = "extractContent", at = @At("HEAD"))
-    private void onExtractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered,
-            float deltaTicks, CallbackInfo ci) {
+    private void onExtractContent(GuiGraphicsExtractor graphics, boolean hovered, CallbackInfo ci) {
         boolean editMode = HiddenBindingManager.isEditMode();
         Button button = this.visibilityController.rowActionButton();
 
@@ -125,7 +124,7 @@ public abstract class KeyEntryMixin extends KeyBindsList.Entry implements Contro
         int buttonY = this.getContentY() - 2;
 
         button.setPosition(buttonX, buttonY);
-        button.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+        button.extractRenderState(graphics);
     }
 
     /**
@@ -133,29 +132,27 @@ public abstract class KeyEntryMixin extends KeyBindsList.Entry implements Contro
      * gate its active state on the Controlling hidden flag and the
      * default-key check.
      */
-    @WrapOperation(method = "extractContent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/Button;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", ordinal = 0))
-    private void onResetButtonExtractContent(Button button, GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-            float delta,
+    @WrapOperation(method = "extractContent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/Button;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", ordinal = 0))
+    private void onResetButtonExtractContent(Button button, GuiGraphicsExtractor graphics,
             Operation<Void> original) {
         if (HiddenBindingManager.isEditMode()) {
             return;
         }
         button.active = !this.hidden && !this.key.isDefault();
-        original.call(button, graphics, mouseX, mouseY, delta);
+        original.call(button, graphics);
     }
 
     /**
      * Skip rendering the change-key button in edit-visibility mode.
      */
-    @WrapOperation(method = "extractContent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/Button;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", ordinal = 1))
-    private void onChangeKeyButtonExtractContent(Button button, GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-            float delta,
+    @WrapOperation(method = "extractContent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/Button;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", ordinal = 1))
+    private void onChangeKeyButtonExtractContent(Button button, GuiGraphicsExtractor graphics,
             Operation<Void> original) {
         if (HiddenBindingManager.isEditMode()) {
             return;
         }
         button.active = !this.hidden;
-        original.call(button, graphics, mouseX, mouseY, delta);
+        original.call(button, graphics);
     }
 
     /**

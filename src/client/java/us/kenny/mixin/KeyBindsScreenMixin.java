@@ -121,11 +121,13 @@ public abstract class KeyBindsScreenMixin extends Screen implements MultiKeyBind
     }
 
     /**
-     * Render the popup menu if open.
+     * Render the popup menu if open. KeyBindsScreen doesn't declare
+     * extractRenderState, so this merges in as an override.
      */
-    @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void onRender(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
-        profileController().renderPopup(gfx, mouseX, mouseY);
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor gfx) {
+        super.extractRenderState(gfx);
+        profileController().renderPopup(gfx, gfx.mouseX(), gfx.mouseY());
     }
 
     /**

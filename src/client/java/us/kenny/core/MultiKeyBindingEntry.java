@@ -137,8 +137,7 @@ public class MultiKeyBindingEntry extends KeyBindsList.Entry {
      * Renders our custom entry in the list of key bindings.
      */
     @Override
-    public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered,
-            float deltaTicks) {
+    public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
         boolean editMode = HiddenBindingManager.isEditMode();
 
         int scrollbarX = this.parentList.getRowRight() + 6 + 2;
@@ -156,22 +155,22 @@ public class MultiKeyBindingEntry extends KeyBindsList.Entry {
                 this.eyeButton.setMessage(Component.literal(visibilityLabel()));
                 int buttonX = resetButtonX + this.resetButton.getWidth() - this.eyeButton.getWidth();
                 this.eyeButton.setPosition(buttonX, buttonY);
-                this.eyeButton.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+                this.eyeButton.extractRenderState(graphics);
             }
         } else {
             this.resetButton.setPosition(resetButtonX, buttonY);
             this.resetButton.active = !this.hidden
                     && !this.multiKeyBinding.getKey().equals(InputConstants.UNKNOWN);
-            this.resetButton.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            this.resetButton.extractRenderState(graphics);
 
             this.editButton.setPosition(editButtonX, buttonY);
             this.editButton.active = !this.hidden;
-            this.editButton.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            this.editButton.extractRenderState(graphics);
 
             Button button = this.primary ? this.addKeyBindingButton : this.removeKeyBindingButton;
             int buttonX = editButtonX - button.getWidth() - 5;
             button.setPosition(buttonX, buttonY);
-            button.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            button.extractRenderState(graphics);
         }
 
         if (this.duplicate) {

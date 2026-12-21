@@ -94,9 +94,7 @@ public abstract class KeyBindsListEntryMixin extends KeyBindsList.Entry {
      * toggle, and the vanilla change/reset buttons are skipped entirely.
      */
     @Inject(method = "extractContent", at = @At("TAIL"))
-    private void onExtractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered,
-            float deltaTicks,
-            CallbackInfo ci) {
+    private void onExtractContent(GuiGraphicsExtractor graphics, boolean hovered, CallbackInfo ci) {
         boolean editMode = HiddenBindingManager.isEditMode();
         Button button = this.visibilityController.rowActionButton();
 
@@ -113,31 +111,29 @@ public abstract class KeyBindsListEntryMixin extends KeyBindsList.Entry {
         }
 
         button.setPosition(buttonX, buttonY);
-        button.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+        button.extractRenderState(graphics);
     }
 
     /**
      * Skip rendering the reset button in edit mode.
      */
-    @WrapOperation(method = "extractContent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/Button;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", ordinal = 0))
-    private void gateResetButton(Button button, GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-            float delta, Operation<Void> original) {
+    @WrapOperation(method = "extractContent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/Button;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", ordinal = 0))
+    private void gateResetButton(Button button, GuiGraphicsExtractor graphics, Operation<Void> original) {
         if (HiddenBindingManager.isEditMode()) {
             return;
         }
-        original.call(button, graphics, mouseX, mouseY, delta);
+        original.call(button, graphics);
     }
 
     /**
      * Skip rendering the change-key button in edit mode.
      */
-    @WrapOperation(method = "extractContent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/Button;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", ordinal = 1))
-    private void gateChangeButton(Button button, GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-            float delta, Operation<Void> original) {
+    @WrapOperation(method = "extractContent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/Button;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", ordinal = 1))
+    private void gateChangeButton(Button button, GuiGraphicsExtractor graphics, Operation<Void> original) {
         if (HiddenBindingManager.isEditMode()) {
             return;
         }
-        original.call(button, graphics, mouseX, mouseY, delta);
+        original.call(button, graphics);
     }
 
     /**

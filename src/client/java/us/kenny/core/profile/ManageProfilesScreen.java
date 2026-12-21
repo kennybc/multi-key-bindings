@@ -169,10 +169,10 @@ public final class ManageProfilesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor gfx) {
         gfx.text(this.font, this.title,
                 this.width / 2 - this.font.width(this.title) / 2, 20, 0xFFFFFFFF);
-        super.extractRenderState(gfx, mouseX, mouseY, partialTicks);
+        super.extractRenderState(gfx);
     }
 
     @Override
@@ -217,8 +217,7 @@ public final class ManageProfilesScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor gfx, int mouseX, int mouseY, boolean hovered,
-                float partialTicks) {
+        public void extractContent(GuiGraphicsExtractor gfx, boolean hovered) {
             var font = Minecraft.getInstance().font;
             int x = getContentX() + 4;
             int y = getContentY() + 4;
